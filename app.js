@@ -11,6 +11,12 @@ function adicionarAmigo() {
     return;
   }
 
+  // Verificar se o nome já existe na lista (ignora maiúsculas/minúsculas)
+  if (amigos.some((amigo) => amigo.toLowerCase() === nome.toLowerCase())) {
+    alert("Esse nome já foi adicionado!");
+    return;
+  }
+
   amigos.push(nome);
   input.value = "";
   atualizarLista();
