@@ -30,6 +30,15 @@ function atualizarLista() {
   for (let i = 0; i < amigos.length; i++) {
     let item = document.createElement("li");
     item.textContent = amigos[i];
+
+    // Adiciona evento para remover amigo ao clicar
+    item.addEventListener("click", () => {
+      if (confirm(`Deseja remover "${amigos[i]}" da lista?`)) {
+        amigos.splice(i, 1);
+        atualizarLista();
+      }
+    });
+
     lista.appendChild(item);
   }
 }
